@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vehicle Service Center</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f2f2f2;
+}
+
+header{
+background:#0d6efd;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+nav{
+background:#222;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+nav button{
+background:none;
+border:none;
+color:white;
+padding:15px 20px;
+cursor:pointer;
+font-size:17px;
+}
+
+nav button:hover{
+background:#0d6efd;
+}
+
+.page{
+display:none;
+padding:30px;
+}
+
+.active{
+display:block;
+}
+
+.card{
+background:white;
+max-width:700px;
+margin:auto;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+margin-top:20px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:10px 0;
+font-size:16px;
+}
+
+button.action{
+background:#0d6efd;
+color:white;
+border:none;
+padding:12px;
+width:100%;
+cursor:pointer;
+font-size:16px;
+}
+
+button.action:hover{
+background:#084298;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+table,th,td{
+border:1px solid #aaa;
+}
+
+th{
+background:#0d6efd;
+color:white;
+}
+
+th,td{
+padding:10px;
+text-align:center;
+}
+
+.success{
+color:green;
+font-weight:bold;
+}
+
+.error{
+color:red;
+font-weight:bold;
+}
+
+footer{
+margin-top:40px;
+background:#222;
+color:white;
+text-align:center;
+padding:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>🚗 Vehicle Service Center</h1>
+
+<p>Fast • Reliable • Affordable</p>
+
+</header>
+
+<nav>
+
+<button onclick="showPage('home')">Home</button>
+
+<button onclick="showPage('login')">Login</button>
+
+<button onclick="showPage('register')">Register</button>
+
+<button onclick="showPage('dashboard')">Dashboard</button>
+
+<button onclick="showPage('service')">Book Service</button>
+
+<button onclick="loadRecords();showPage('records')">Records</button>
+
+</nav>
+
+<div id="home" class="page active">
+
+<div class="card">
+
+<h2>Welcome</h2>
+
+<p>
+
+Welcome to the Vehicle Service Center Management System.
+
+You can register, login, book services, manage vehicles and view service records.
+
+</p>
+
+</div>
+
+</div>
+
+<div id="login" class="page">
+
+<div class="card">
+
+<h2>Login</h2>
+
+<input id="loginUser" placeholder="Username">
+
+<input type="password" id="loginPass" placeholder="Password">
+
+<button class="action" onclick="login()">Login</button>
+
+<p id="loginMsg"></p>
+
+</div>
+
+</div>
+
+<div id="register" class="page">
+
+<div class="card">
+
+<h2>Customer Registration</h2>
+
+<input id="name" placeholder="Full Name">
+
+<input id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<input id="vehicle" placeholder="Vehicle Number">
+
+<input id="model" placeholder="Vehicle Model">
+
+<button class="action" onclick="registerUser()">Register</button>
+
+<p id="regMsg"></p>
+
+</div>
+
+</div>
+
+<div id="dashboard" class="page">
+
+<div class="card">
+
+<h2>Dashboard</h2>
+
+<p id="welcome"></p>
+
+<table>
+
+<tr>
+
+<th>Name</th>
+
+<th>Vehicle</th>
+
+<th>Model</th>
+
+</tr>
+
+<tbody id="vehicleTable">
+
+</tbody>
+
+</table>
+
+<br>
+
+<button class="action" onclick="logout()">Logout</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="service" class="page">
+
+<div class="card">
+
+<h2>Book Service</h2>
+
+<select id="serviceType">
+
+<option>General Service</option>
+
+<option>Oil Change</option>
+
+<option>Engine Repair</option>
+
+<option>Brake Service</option>
+
+<option>Battery Replacement</option>
+
+</select>
+
+<input type="date" id="serviceDate">
+
+<button class="action" onclick="bookService()">Book Service</button>
+
+<p id="serviceMsg"></p>
+
+</div>
+
+</div>
+
+<div id="records" class="page">
+
+<div class="card">
+
+<h2>Service Records</h2>
+
+<table>
+
+<tr>
+
+<th>Service</th>
+
+<th>Date</th>
+
+</tr>
+
+<tbody id="recordTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 Vehicle Service Center
+
+</footer>
+<script>
+
+// ---------- Navigation ----------
+
+function showPage(page){
+
+let pages=document.getElementsByClassName("page");
+
+for(let i=0;i<pages.length;i++){
+pages[i].classList.remove("active");
+}
+
+document.getElementById(page).classList.add("active");
+
+}
+
+// ---------- Register ----------
+
+function registerUser(){
+
+let name=document.getElementById("name").value;
+let username=document.getElementById("username").value;
+let password=document.getElementById("password").value;
+let vehicle=document.getElementById("vehicle").value;
+let model=document.getElementById("model").value;
+
+if(name=="" || username=="" || password=="" || vehicle=="" || model==""){
+
+document.getElementById("regMsg").innerHTML="Please fill all fields";
+document.getElementById("regMsg").className="error";
+return;
+
+}
+
+let users=JSON.parse(localStorage.getItem("users")) || [];
+
+for(let i=0;i<users.length;i++){
+
+if(users[i].username==username){
+
+document.getElementById("regMsg").innerHTML="Username already exists";
+document.getElementById("regMsg").className="error";
+return;
+
+}
+
+}
+
+users.push({
+
+name:name,
+username:username,
+password:password,
+vehicle:vehicle,
+model:model
+
+});
+
+localStorage.setItem("users",JSON.stringify(users));
+
+document.getElementById("regMsg").innerHTML="Registration Successful!";
+document.getElementById("regMsg").className="success";
+
+document.getElementById("name").value="";
+document.getElementById("username").value="";
+document.getElementById("password").value="";
+document.getElementById("vehicle").value="";
+document.getElementById("model").value="";
+showPage("login");
+
+}
+
+// ---------- Login ----------
+
+function login(){
+
+let username=document.getElementById("loginUser").value;
+let password=document.getElementById("loginPass").value;
+
+let users=JSON.parse(localStorage.getItem("users")) || [];
+
+for(let i=0;i<users.length;i++){
+
+if(users[i].username==username && users[i].password==password){
+
+localStorage.setItem("currentUser",JSON.stringify(users[i]));
+
+document.getElementById("loginMsg").innerHTML="Login Successful";
+document.getElementById("loginMsg").className="success";
+
+loadDashboard();
+
+showPage("dashboard");
+
+return;
+
+}
+
+}
+
+document.getElementById("loginMsg").innerHTML="Invalid Username or Password";
+document.getElementById("loginMsg").className="error";
+
+}
+
+// ---------- Dashboard ----------
+
+function loadDashboard(){
+
+let user=JSON.parse(localStorage.getItem("currentUser"));
+
+if(user==null) return;
+
+document.getElementById("welcome").innerHTML="Welcome, "+user.name;
+
+let table=document.getElementById("vehicleTable");
+
+table.innerHTML="";
+
+table.innerHTML+=`
+<tr>
+<td>${user.name}</td>
+<td>${user.vehicle}</td>
+<td>${user.model}</td>
+</tr>
+`;
+
+}
+// ---------- Book Service ----------
+
+function bookService(){
+
+let user=JSON.parse(localStorage.getItem("currentUser"));
+
+if(user==null){
+
+document.getElementById("serviceMsg").innerHTML="Please Login First";
+document.getElementById("serviceMsg").className="error";
+return;
+
+}
+
+let type=document.getElementById("serviceType").value;
+let date=document.getElementById("serviceDate").value;
+
+if(date==""){
+
+document.getElementById("serviceMsg").innerHTML="Please Select Date";
+document.getElementById("serviceMsg").className="error";
+return;
+
+}
+
+let records=JSON.parse(localStorage.getItem("records")) || [];
+
+records.push({
+
+username:user.username,
+service:type,
+date:date
+
+});
+
+localStorage.setItem("records",JSON.stringify(records));
+
+document.getElementById("serviceMsg").innerHTML="Service Booked Successfully";
+document.getElementById("serviceMsg").className="success";
+
+loadRecords();
+
+}
+
+// ---------- Load Records ----------
+
+function loadRecords(){
+
+let user=JSON.parse(localStorage.getItem("currentUser"));
+
+if(user==null) return;
+
+let records=JSON.parse(localStorage.getItem("records")) || [];
+
+let table=document.getElementById("recordTable");
+
+table.innerHTML="";
+
+for(let i=0;i<records.length;i++){
+
+if(records[i].username==user.username){
+
+table.innerHTML+=`
+<tr>
+<td>${records[i].service}</td>
+<td>${records[i].date}</td>
+</tr>
+`;
+
+}
+
+}
+
+}
+
+// ---------- Logout ----------
+
+function logout(){
+
+localStorage.removeItem("currentUser");
+
+document.getElementById("welcome").innerHTML="";
+
+showPage("login");
+
+}
+
+// ---------- Auto Login ----------
+
+window.onload=function(){
+
+let user=JSON.parse(localStorage.getItem("currentUser"));
+
+if(user!=null){
+
+loadDashboard();
+
+loadRecords();
+
+showPage("dashboard");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
